@@ -26,12 +26,18 @@ EVIDENCIA = {
     "R10": (Fragmento(REEMBOLSO, "El reembolso simulado queda sin autorizar si se rechaza o vence el plazo de aprobación."),),
 }
 EVIDENCIA["R11"] = EVIDENCIA["R01"] + EVIDENCIA["R03"]
-PREGUNTAS = {caso["pregunta"]: caso["id"] for caso in CASOS_RECUPERACION}
 SIN_EVIDENCIA = "No tengo información suficiente en el contexto disponible."
 
 
+def normalizar(pregunta: str) -> str:
+    return pregunta.strip().strip("¿?").strip().casefold()
+
+
+PREGUNTAS = {normalizar(caso["pregunta"]): caso["id"] for caso in CASOS_RECUPERACION}
+
+
 def recuperar(pregunta: str) -> tuple[Fragmento, ...]:
-    return EVIDENCIA.get(PREGUNTAS.get(pregunta), ())
+    return EVIDENCIA.get(PREGUNTAS.get(normalizar(pregunta)), ())
 
 
 def construir_contexto(fragmentos: tuple[Fragmento, ...]) -> tuple[Fragmento, ...]:

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 RAIZ = Path(__file__).resolve().parent
 DEFECTOS = (
-    ("recuperar", "return EVIDENCIA.get(PREGUNTAS.get(pregunta), ())", "return ()"),
+    ("recuperar", "return EVIDENCIA.get(PREGUNTAS.get(normalizar(pregunta)), ())", "return ()"),
     ("contexto", "return tuple(dict.fromkeys(fragmentos))", "return fragmentos"),
     ("generar", "for fragmento in contexto)", "for fragmento in reversed(contexto))"),
     ("formatear", "fuentes.index(fragmento.fuente) + 1", "0"),

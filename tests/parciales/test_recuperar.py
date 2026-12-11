@@ -15,3 +15,8 @@ def test_recuperar_sin_dato():
 
 def test_recuperar_consulta_compuesta():
     assert len(recuperar(PREGUNTAS["R11"])) == 2
+
+
+def test_recuperar_acepta_mayusculas_y_signos_opcionales():
+    pregunta = PREGUNTAS["R07"]
+    assert recuperar(pregunta.upper().strip("¿?")) == recuperar(pregunta)
