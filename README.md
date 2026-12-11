@@ -53,7 +53,7 @@ python -m venv venv
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 .\venv\Scripts\Activate.ps1
 
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
 
 La política de ejecución se configura solamente para esta
@@ -94,7 +94,7 @@ python3 --version
 python3 -m venv venv
 source venv/bin/activate
 
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
 
 Continúa con [Servicio RAG integrado (Gate 2)](#servicio-rag-integrado-gate-2).
@@ -191,6 +191,26 @@ python -m pytest tests/test_gate2.py -v
 
 Consulta el [informe de integración y evidencias](docs/modulo_02/unidad_2_8/bloque_s1/GATE2_INTEGRACION_Y_ORQUESTACION.md)
 y el [ensayo de instalación limpia](docs/modulo_02/unidad_2_8/bloque_s1/ENSAYO_INSTALACION_LIMPIA.md).
+
+## API en Docker (Bloque 37)
+
+Desde la raíz del repositorio, con el motor Docker activo:
+
+```bash
+docker build -t laboratorio-api:0.1 .
+docker run --rm -p 127.0.0.1:8000:8000 laboratorio-api:0.1
+```
+
+La API de ensayo responde en `http://127.0.0.1:8000/salud` y publica su documentación en `http://127.0.0.1:8000/docs`. Las respuestas son simuladas y no requieren una clave de Gemini.
+
+Desde el entorno de desarrollo, comprueba la receta y vuelve a lanzar la imagen para probarla:
+
+```bash
+python -B verificar_dockerfile.py
+python -B verificar_imagen.py laboratorio-api:0.1
+```
+
+La imagen instala solo las dependencias de ejecución de la API desde `requirements.txt`. El archivo `requirements-dev.txt` añade las dependencias de pruebas y las prácticas de los módulos anteriores.
 
 ## Uso
 
