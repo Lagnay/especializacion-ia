@@ -217,11 +217,13 @@ La imagen instala solo las dependencias de ejecución de la API desde `requireme
 
 Para la composición del Bloque 38, los valores de ejemplo están en `.env.example`. Arranca con los valores predeterminados o, si quieres cambiar alguno, copia el ejemplo a `.env` cuando ese archivo todavía no exista. En Linux o WSL usa `cp -n .env.example .env`. En PowerShell usa `if (-not (Test-Path .env)) { Copy-Item .env.example .env }`.
 
-- `API_PORT` es el puerto de la API en tu equipo. El valor predeterminado es 8000.
-- `INTERFAZ_PORT` es el puerto de la interfaz en tu equipo. El valor predeterminado es 8080.
-- `GEMINI_API_KEY` es la credencial de los ejercicios con Gemini del Módulo 2. Déjala vacía para el ensayo del Bloque 38. Ambos servicios de Compose funcionan en modo simulado.
+- `API_PORT` (configuración) es el puerto de la API en tu equipo. El valor predeterminado es 8000.
+- `INTERFAZ_PORT` (configuración) es el puerto de la interfaz en tu equipo. El valor predeterminado es 8080.
+- `GEMINI_API_KEY` (secreto) es la credencial de los ejercicios con Gemini del Módulo 2. Déjala vacía para el ensayo con Compose.
 
-`.env` queda fuera de Git y de los contextos de construcción. Compose fija `API_URL` a `http://api:8000` para la comunicación interna. Cambiar el puerto publicado de la API no requiere cambiar esa dirección.
+`.env` queda fuera de Git y de los contextos de construcción. Compose fija `API_URL` (configuración) a `http://api:8000` para la comunicación interna. Cambiar el puerto publicado de la API no requiere cambiar esa dirección.
+
+Docker usa Python 3.14.4 en ambas imágenes. El entorno de desarrollo del laboratorio se verificó con Python 3.14.7 en Windows.
 
 ## Cómo arrancar
 
@@ -263,6 +265,40 @@ docker compose down
 - **Puerto en uso.** Detén el proceso que lo ocupa o asigna un valor libre a `API_PORT` o `INTERFAZ_PORT` en `.env`.
 - **La interfaz devuelve HTTP 502.** Comprueba el estado y los registros con `docker compose ps` y `docker compose logs api interfaz`. La interfaz accede a la API por el nombre del servicio.
 - **Falla la descarga durante la construcción.** Comprueba el acceso de Docker a Docker Hub y PyPI y vuelve a ejecutar `docker compose build`.
+
+## Pruebas
+
+Con el entorno de desarrollo activo, ejecuta las pruebas locales y comprueba sus contratos:
+
+```bash
+python -B -m pytest -q
+python -B verificar_parciales.py
+python -B verificar_defectos.py
+python -B verificar_mitigaciones.py
+python -B verificar_riesgos.py
+python -B verificar_readme.py
+```
+
+Con ambos servicios del laboratorio levantados puedes ejecutar las comprobaciones HTTP:
+
+```bash
+python -B verificar_ejecucion.py
+python -B ejecutar_matriz.py
+python -B verificar_matriz.py
+```
+
+Con los puertos libres, `python -B probar_en_frio.py .` prepara un clon temporal del commit local, comprueba los archivos y el README, ejecuta las pruebas y levanta la composición en ese clon.
+
+## Decisiones técnicas
+
+- FastAPI publica el contrato HTTP y la validación. La cadena se mantiene en `servicio/cadena.py` y se prueba por componente.
+- Compose inicia la interfaz después de la API y conecta los dos servicios por una red interna.
+- La generación de ensayo devuelve extractos autorizados y verifica el respaldo textual antes de construir las citas.
+
+## Limitaciones conocidas
+
+- El despliegue con Compose usa un catálogo local de preguntas y generación simulada. Consulta la documentación del Gate 2 para la búsqueda vectorial y la supervisión del prompt.
+- La fundamentación literal protege la salida extractiva. La actualización de los textos autorizados requiere contrastarlos con sus archivos fuente.
 
 ## Uso
 
