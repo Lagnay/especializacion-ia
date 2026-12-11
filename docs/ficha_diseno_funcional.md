@@ -49,8 +49,27 @@ Diagrama: docs/diagrama_arquitectura.png
 
 ## 4. Criterios de aceptación
 
-[PENDIENTE: Bloque 34]
+- CA-01 (RF-01): Enviar `POST /consultas` con el campo `pregunta` y el texto del caso R01 en modo simulado. La API debe devolver HTTP 200 y un JSON con los campos `estado`, `respuesta`, `fuentes` y `trace_id`. La respuesta y el identificador deben tener contenido.
+- CA-02 (RF-01): Enviar `POST /consultas` con `pregunta` igual a tres espacios. La API debe devolver HTTP 422 y el contador de llamadas al flujo de consulta debe quedar en 0.
+- CA-03 (RF-02): Con el índice disponible y el prompt aprobado, consultar R01. La respuesta debe indicar que el cliente REST permite hasta tres intentos y citar el fragmento de `src/cliente.py` que respalda ese dato.
+- CA-04 (RF-02): Consultar R12, «¿Cuál es el número de teléfono del soporte de esta tienda?». La API debe devolver HTTP 200 con los mismos campos que en CA-01, estado `sin_evidencia`, respuesta de información insuficiente y 0 fuentes citadas. La respuesta no debe incluir un número de teléfono.
+- CA-05 (RF-02): Consultar R01 sin una aprobación vigente para el prompt. La API debe devolver HTTP 503 y el contador de llamadas al modelo debe quedar en 0.
+- CA-06 (RF-03): Levantar los dos servicios con `docker compose up` en modo simulado y consultar R01. Reiniciar el servicio de la API y repetir la consulta. Comparar ambos registros: deben mostrar la misma huella del prompt y la misma colección. La segunda consulta debe registrar el índice como `reutilizado` y volver a citar `src/cliente.py`.
+- CA-07 (RF-04): Enviar R01 desde la Interfaz Mínima. La pantalla debe mostrar «tres intentos» o «3 intentos» y la fuente `src/cliente.py`.
+- CA-08 (RNF-01): Ejecutar en modo real los 10 casos R01 a R10 de `src/casos_recuperacion.py`, con el dato y el fragmento de respaldo esperados anotados antes de la prueba. Al menos 9 respuestas deben acertar el dato y citar un fragmento que lo respalde.
+- CA-09 (RNF-02): Con ambos servicios iniciados, ejecutar los mismos 10 casos desde la Interfaz Mínima y medir desde el envío hasta que aparezcan la respuesta y la fuente. Al menos 9 consultas deben completar ese recorrido en menos de 60 segundos.
+- CA-10 (RNF-03): Enviar 10 consultas en modo simulado, cada una con un marcador distinto entre `MARCADOR-01` y `MARCADOR-10`. Revisar los logs de la corrida y comprobar que haya 10 valores distintos de `trace_id` y 0 apariciones de los marcadores.
 
 ## 5. Plan de construcción por hitos
 
-[PENDIENTE: Bloque 34]
+Horas disponibles: 24 h
+
+Margen de imprevistos: 4,8 h
+
+- H1 (3 h): Implementar el endpoint de consulta en FastAPI y probar el contrato HTTP con el modo simulado. Cubre: RF-01. Se comprueba con: CA-01, CA-02.
+- H2 (2 h): Conectar el endpoint al flujo RAG y comprobar el uso del índice persistido y del prompt aprobado. Cubre: RF-02. Se comprueba con: CA-03, CA-04, CA-05.
+- H3 (2,25 h): Construir la Interfaz Mínima que envía consultas y muestra las fuentes. Cubre: RF-04. Se comprueba con: CA-07.
+- H4 (3,75 h): Levantar la interfaz y la API con Docker Compose y comprobar la persistencia al reiniciar la API. Cubre: RF-03. Se comprueba con: CA-06.
+- H5 (7,2 h): Ejecutar el conjunto de 10 consultas, revisar los logs, documentar el arranque y ensayar la defensa. Cubre: RNF-01, RNF-02, RNF-03. Se comprueba con: CA-08, CA-09, CA-10.
+
+El plan usa el escenario de referencia del Bloque 33. Asigna 11 h a construcción y 7,2 h a pruebas, documentación y defensa. De las 19,2 h utilizables después del margen, queda 1 h disponible.
