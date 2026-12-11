@@ -1,0 +1,19 @@
+name: laboratorio-rag
+
+services:
+  api:
+    build: .
+    image: laboratorio-api:0.2
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+
+  interfaz:
+    build: ./interfaz
+    image: laboratorio-interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${INTERFAZ_PORT:-8080}:8000"
+    depends_on:
+      api:
+        condition: service_healthy

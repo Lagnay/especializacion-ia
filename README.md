@@ -24,6 +24,7 @@ y tiempos, logging y uso de instrucciones aprobadas previamente.
 
 - Git y acceso a Internet para obtener el repositorio y sus dependencias.
 - Python instalado. Entorno comprobado: Windows con Python 3.14.7. La compatibilidad con otros sistemas y versiones está pendiente de comprobación.
+- Para el Bloque 38, un motor Docker con Compose activo. Comprueba con `docker compose version`. La API y la interfaz usan de forma predeterminada los puertos locales 8000 y 8080.
 
 ## Instalación en Windows — PowerShell
 
@@ -211,6 +212,57 @@ python -B verificar_imagen.py laboratorio-api:0.1
 ```
 
 La imagen instala solo las dependencias de ejecución de la API desde `requirements.txt`. El archivo `requirements-dev.txt` añade las dependencias de pruebas y las prácticas de los módulos anteriores.
+
+## Configuración
+
+Para la composición del Bloque 38, los valores de ejemplo están en `.env.example`. Arranca con los valores predeterminados o, si quieres cambiar alguno, copia el ejemplo a `.env` cuando ese archivo todavía no exista. En Linux o WSL usa `cp -n .env.example .env`. En PowerShell usa `if (-not (Test-Path .env)) { Copy-Item .env.example .env }`.
+
+- `API_PORT` es el puerto de la API en tu equipo. El valor predeterminado es 8000.
+- `INTERFAZ_PORT` es el puerto de la interfaz en tu equipo. El valor predeterminado es 8080.
+- `GEMINI_API_KEY` es la credencial de los ejercicios con Gemini del Módulo 2. Déjala vacía para el ensayo del Bloque 38. Ambos servicios de Compose funcionan en modo simulado.
+
+`.env` queda fuera de Git y de los contextos de construcción. Compose fija `API_URL` a `http://api:8000` para la comunicación interna. Cambiar el puerto publicado de la API no requiere cambiar esa dirección.
+
+## Cómo arrancar
+
+Desde la raíz del repositorio:
+
+```bash
+docker compose up -d --build --wait
+```
+
+Con los puertos predeterminados, la interfaz queda en `http://127.0.0.1:8080` y la documentación de la API en `http://127.0.0.1:8000/docs`. La API también expone `http://127.0.0.1:8000/salud`. La interfaz espera la comprobación de salud de la API antes de arrancar.
+
+## Cómo comprobar que funciona
+
+Ejecuta `docker compose ps`. Los servicios `api` e `interfaz` deben mostrar `healthy`. Abre la interfaz, envía la pregunta de ejemplo sobre los intentos del cliente REST y comprueba que muestre «hasta tres intentos» y la fuente `src/cliente.py`.
+
+Con el entorno de `requirements-dev.txt` activo, puedes ejecutar las comprobaciones por separado:
+
+```bash
+python -B verificar_dockerfile.py
+python -B verificar_dockerfile.py interfaz/Dockerfile
+python -B buscar_secretos.py
+python -B verificar_entrega.py
+```
+
+Los dos Dockerfiles deben pasar 7 de 7 reglas. La comprobación de secretos debe pasar 5 de 5 y la de entrega, 7 de 7. Para probar el arranque, los diez casos HTTP y el apagado en un proyecto de prueba, detén primero la composición anterior para liberar los puertos y ejecuta `python -B verificar_stack.py`. Este verificador usa `.env.example`, espera 7 de 7 comprobaciones y retira sus propios contenedores y red al finalizar.
+
+Los resultados de la revisión del despliegue están en `docs/verificacion_cruzada.md`.
+
+## Cómo detener
+
+```bash
+docker compose down
+```
+
+`docker compose ps -a` debe quedar sin contenedores del proyecto.
+
+## Problemas frecuentes
+
+- **Puerto en uso.** Detén el proceso que lo ocupa o asigna un valor libre a `API_PORT` o `INTERFAZ_PORT` en `.env`.
+- **La interfaz devuelve HTTP 502.** Comprueba el estado y los registros con `docker compose ps` y `docker compose logs api interfaz`. La interfaz accede a la API por el nombre del servicio.
+- **Falla la descarga durante la construcción.** Comprueba el acceso de Docker a Docker Hub y PyPI y vuelve a ejecutar `docker compose build`.
 
 ## Uso
 

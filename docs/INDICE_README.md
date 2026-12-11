@@ -82,6 +82,19 @@ históricos conservan la información obtenida en cada actividad.
 - [Integración, orquestación y evidencias](modulo_02/unidad_2_8/bloque_s1/GATE2_INTEGRACION_Y_ORQUESTACION.md).
 - [Ensayo de instalación limpia](modulo_02/unidad_2_8/bloque_s1/ENSAYO_INSTALACION_LIMPIA.md).
 
+## Módulo 3
+
+### Unidad 3.1
+
+- [Ficha de diseño funcional y plan por hitos](ficha_diseno_funcional.md).
+- [Revisión del alcance](revision_alcance.md).
+
+### Unidades 3.2 y 3.3
+
+- [Registro de pruebas HTTP](registro_pruebas.md).
+- [Arranque con Docker Compose](../README.md#cómo-arrancar).
+- [Verificación del despliegue en una copia aislada](verificacion_cruzada.md).
+
 ## Laboratorio de prácticas
 
 Los ejercicios y las versiones didácticas están separados del código
@@ -89,3 +102,4 @@ de la aplicación y organizados por módulo, unidad y bloque.
 
 - [Prácticas del módulo 1](../laboratorio/practicas/modulo_01/).
 - [Prácticas del módulo 2](../laboratorio/practicas/modulo_02/).
+- [Prácticas del módulo 3](../laboratorio/practicas/modulo_03/).

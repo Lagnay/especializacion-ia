@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultas del laboratorio</title>
+  <style>
+    body { margin: 0; background: #f5f7f8; color: #17272c; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: 8vh auto; padding: 0 1.25rem; }
+    h1 { margin-bottom: .35rem; line-height: 1.15; }
+    form, section { margin-top: 1.25rem; padding: 1.25rem; background: white; border: 1px solid #cbd7db; border-radius: .65rem; }
+    label { display: block; font-weight: 650; }
+    input { box-sizing: border-box; width: 100%; margin: .5rem 0 .85rem; padding: .6rem; font: inherit; border: 1px solid #718b95; border-radius: .3rem; }
+    button { border: 0; border-radius: .3rem; padding: .55rem 1rem; background: #07545e; color: white; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 3px solid #006a78; outline-offset: 3px; }
+    h2, h3, section p { margin: 0 0 .5rem; }
+    li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Consultas del laboratorio</h1>
+    <p>Ensayo con respuestas simuladas sobre el funcionamiento del laboratorio.</p>
+    <form>
+      <label for="pregunta">Pregunta</label>
+      <input id="pregunta" name="pregunta" type="text" required maxlength="500"
+             value="¿Cuántos intentos permite el cliente REST por consulta?">
+      <button type="submit">Consultar</button>
+    </form>
+    <section id="resultado" aria-labelledby="titulo-respuesta" aria-live="polite" hidden>
+      <h2 id="titulo-respuesta">Respuesta</h2>
+      <p id="respuesta"></p>
+      <div id="referencias" hidden>
+        <h3>Fuentes</h3>
+        <ul id="fuentes"></ul>
+      </div>
+    </section>
+  </main>
+  <script>
+    const formulario = document.querySelector("form");
+    const boton = formulario.querySelector("button");
+    const resultado = document.getElementById("resultado");
+    const respuesta = document.getElementById("respuesta");
+    const referencias = document.getElementById("referencias");
+    const fuentes = document.getElementById("fuentes");
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      boton.disabled = true;
+      resultado.hidden = false;
+      referencias.hidden = true;
+      fuentes.replaceChildren();
+      respuesta.textContent = "Consultando…";
+      try {
+        const peticion = await fetch("/preguntar", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({pregunta: formulario.elements.pregunta.value.trim()}),
+        });
+        const datos = await peticion.json();
+        if (!peticion.ok) {
+          respuesta.textContent = datos.mensaje || "Ingresa una pregunta válida.";
+          return;
+        }
+        respuesta.textContent = datos.respuesta;
+        for (const fuente of datos.fuentes) {
+          const item = document.createElement("li");
+          item.textContent = fuente;
+          fuentes.appendChild(item);
+        }
+        referencias.hidden = !fuentes.childElementCount;
+      } catch {
+        respuesta.textContent = "No se pudo completar la consulta.";
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
