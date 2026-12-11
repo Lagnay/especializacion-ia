@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from servicio import logica
+from servicio.errores import documentar_errores, registrar
 from servicio.esquemas import Consulta, RespuestaConsulta, Salud
 
 
@@ -9,9 +10,16 @@ app = FastAPI(
     description="Ensayo HTTP con respuestas simuladas para el Bloque 35.",
     version="0.1.0",
 )
+registrar(app)
 
 
-@app.get("/salud", response_model=Salud, tags=["estado"], summary="Consultar salud")
+@app.get(
+    "/salud",
+    response_model=Salud,
+    tags=["estado"],
+    summary="Consultar salud",
+    responses=documentar_errores(404, 405, 500),
+)
 def consultar_salud() -> Salud:
     return Salud(estado="ok")
 
@@ -21,6 +29,7 @@ def consultar_salud() -> Salud:
     response_model=RespuestaConsulta,
     tags=["consultas"],
     summary="Consultar el funcionamiento del laboratorio",
+    responses=documentar_errores(404, 405, 422, 500),
 )
 def consultar(consulta: Consulta) -> RespuestaConsulta:
     return logica.responder(consulta.pregunta)
