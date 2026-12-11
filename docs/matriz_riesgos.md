@@ -16,3 +16,19 @@ Probabilidad (P) e impacto (I) son estimaciones cualitativas de 1 a 5. Puntaje =
 Para R06, P=3 porque la aplicación valida la referencia pero deja la relación entre afirmación y evidencia al modelo. I=3 porque una respuesta aparentemente respaldada puede inducir al usuario a aplicar mal un procedimiento del laboratorio. La revisión semántica indicada es un control propuesto para cambios futuros, no una validación automática implementada.
 
 La [evidencia del Bloque 32](modulo_02/unidad_2_7/bloque_32/VERSIONADO_SUPERVISION_Y_RIESGOS.md) conserva la matriz original de cinco riesgos. El [informe del Gate 2](modulo_02/unidad_2_8/bloque_s1/GATE2_INTEGRACION_Y_ORQUESTACION.md) conserva el alcance de la entrega original.
+
+<!-- MATRIZ-MODULO-3 -->
+## Matriz de riesgos del Módulo 3
+
+Huella SHA-256: `fc3f7026ff715cf339bf05be4ae66965c4bd1fb0fa3969bee16758cd6de4886c`
+
+Las estimaciones usan probabilidad e impacto de 1 a 5. El puntaje es su producto.
+
+| ID | Riesgo | P × I inicial | Mitigación | Evidencia de pytest | Estado | P × I residual | Seguimiento |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R-06 | Conservar un dato desactualizado en el catálogo | 3 × 4 = 12 | Contrastar manualmente texto y archivo fuente antes de versionar | `tests/parciales/test_recuperar.py::test_contrato_recuperar_devuelve_fragmentos` | aceptado | 3 × 4 = 12 | LIM-03. Quien mantiene el laboratorio contrasta las fuentes en cada actualización. La prueba comprueba referencia, sin evaluar actualidad. |
+| R-01 | Publicar una afirmación sin respaldo | 3 × 4 = 12 | Exigir coincidencia literal de todos los textos con el contexto | `tests/parciales/test_seguridad.py::test_contrato_respuesta_sin_respaldo_no_publica_citas` | verificado | 1 × 4 = 4 | LIM-01. Revisar el contrato si cambia la generación. |
+| R-02 | Incorporar contenido de una fuente ajena | 3 × 4 = 12 | Aceptar únicamente los pares de fuente y texto del catálogo | `tests/parciales/test_seguridad.py::test_rechaza_fuente_no_autorizada_aunque_el_texto_sea_conocido` | verificado | 1 × 4 = 4 | LIM-04. Revisar la procedencia al importar documentos. |
+| R-03 | Procesar solicitudes inválidas | 3 × 3 = 9 | Validar antes de llamar a la cadena y responder HTTP 422 | `tests/test_api.py::test_caso_api[I-02]` | verificado | 1 × 3 = 3 | Repetir los casos inválidos al cambiar el contrato HTTP. |
+| R-04 | Presentar información sin datos del tema | 3 × 3 = 9 | Abstenerse cuando el contexto está vacío | `tests/parciales/test_formatear.py::test_formatear_sin_contexto_no_cita` | verificado | 1 × 3 = 3 | LIM-02. Revisar las consultas fuera de alcance. |
+| R-05 | Asociar una cita con una fuente incorrecta | 3 × 3 = 9 | Numerar por orden de aparición de las fuentes validadas | `tests/parciales/test_formatear.py::test_contrato_formatear_devuelve_estado_texto_y_fuentes` | verificado | 1 × 3 = 3 | Repetir la prueba antes de cambiar la numeración. |

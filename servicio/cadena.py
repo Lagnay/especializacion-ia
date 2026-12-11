@@ -26,6 +26,9 @@ EVIDENCIA = {
     "R10": (Fragmento(REEMBOLSO, "El reembolso simulado queda sin autorizar si se rechaza o vence el plazo de aprobación."),),
 }
 EVIDENCIA["R11"] = EVIDENCIA["R01"] + EVIDENCIA["R03"]
+FRAGMENTOS_AUTORIZADOS = frozenset(
+    fragmento for fragmentos in EVIDENCIA.values() for fragmento in fragmentos
+)
 SIN_EVIDENCIA = "No tengo información suficiente en el contexto disponible."
 
 
@@ -76,4 +79,10 @@ def formatear(
 
 def ejecutar(pregunta: str, *, recuperador=recuperar, generador=generar):
     contexto = construir_contexto(recuperador(pregunta))
-    return formatear(contexto, generador(contexto))
+    contexto = tuple(f for f in contexto if f in FRAGMENTOS_AUTORIZADOS)
+    if not contexto:
+        return formatear((), ())
+    textos = generador(contexto)
+    if textos != tuple(f.texto for f in contexto):
+        return formatear((), ())
+    return formatear(contexto, textos)
