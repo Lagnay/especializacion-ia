@@ -20,13 +20,14 @@ La [evidencia del Bloque 32](modulo_02/unidad_2_7/bloque_32/VERSIONADO_SUPERVISI
 <!-- MATRIZ-MODULO-3 -->
 ## Matriz de riesgos del Módulo 3
 
-Huella SHA-256: `fc3f7026ff715cf339bf05be4ae66965c4bd1fb0fa3969bee16758cd6de4886c`
+Huella SHA-256: `e69716ca6209ed8ffc7edc10f679b6e959242355442f3df758d3c135ec247031`
 
 Las estimaciones usan probabilidad e impacto de 1 a 5. El puntaje es su producto.
 
 | ID | Riesgo | P × I inicial | Mitigación | Evidencia de pytest | Estado | P × I residual | Seguimiento |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R-06 | Conservar un dato desactualizado en el catálogo | 3 × 4 = 12 | Contrastar manualmente texto y archivo fuente antes de versionar | `tests/parciales/test_recuperar.py::test_contrato_recuperar_devuelve_fragmentos` | aceptado | 3 × 4 = 12 | LIM-03. Quien mantiene el laboratorio contrasta las fuentes en cada actualización. La prueba comprueba referencia, sin evaluar actualidad. |
+| R-07 | Abstenerse ante una paráfrasis de una consulta conocida | 3 × 2 = 6 | Declarar el límite del catálogo en la documentación | `tests/parciales/test_decisiones.py::test_limite_una_parafrasis_sin_variante_registrada_se_abstiene` | aceptado | 3 × 2 = 6 | LIM-05. Revisar ejemplos equivalentes antes de evaluar recuperación semántica. |
 | R-01 | Publicar una afirmación sin respaldo | 3 × 4 = 12 | Exigir coincidencia literal de todos los textos con el contexto | `tests/parciales/test_seguridad.py::test_contrato_respuesta_sin_respaldo_no_publica_citas` | verificado | 1 × 4 = 4 | LIM-01. Revisar el contrato si cambia la generación. |
 | R-02 | Incorporar contenido de una fuente ajena | 3 × 4 = 12 | Aceptar únicamente los pares de fuente y texto del catálogo | `tests/parciales/test_seguridad.py::test_rechaza_fuente_no_autorizada_aunque_el_texto_sea_conocido` | verificado | 1 × 4 = 4 | LIM-04. Revisar la procedencia al importar documentos. |
 | R-03 | Procesar solicitudes inválidas | 3 × 3 = 9 | Validar antes de llamar a la cadena y responder HTTP 422 | `tests/test_api.py::test_caso_api[I-02]` | verificado | 1 × 3 = 3 | Repetir los casos inválidos al cambiar el contrato HTTP. |

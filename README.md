@@ -291,14 +291,21 @@ Con los puertos libres, `python -B probar_en_frio.py .` prepara un clon temporal
 
 ## Decisiones técnicas
 
-- FastAPI publica el contrato HTTP y la validación. La cadena se mantiene en `servicio/cadena.py` y se prueba por componente.
-- Compose inicia la interfaz después de la API y conecta los dos servicios por una red interna.
-- La generación de ensayo devuelve extractos autorizados y verifica el respaldo textual antes de construir las citas.
+- **D-01.** FastAPI publica el contrato HTTP y la validación. La cadena se mantiene en `servicio/cadena.py` y se prueba por componente.
+- **D-02.** Compose inicia la interfaz después de la API y conecta los dos servicios por una red interna.
+- **D-03.** El catálogo de ensayo y la generación simulada permiten repetir las pruebas con los mismos datos.
+- **D-04.** La cadena verifica el respaldo literal de los extractos antes de construir las citas.
+- **D-05.** La referencia de la API se genera desde OpenAPI y ejemplos ejecutados.
+
+[Decisiones de arquitectura](docs/decisiones.md) · [Referencia de la API](docs/api.md)
 
 ## Limitaciones conocidas
 
-- El despliegue con Compose usa un catálogo local de preguntas y generación simulada. Consulta la documentación del Gate 2 para la búsqueda vectorial y la supervisión del prompt.
-- La fundamentación literal protege la salida extractiva. La actualización de los textos autorizados requiere contrastarlos con sus archivos fuente.
+- **LIM-01 y LIM-04.** La cadena solo admite textos literales de fuentes revisadas.
+- **LIM-02 y LIM-05.** El catálogo de ensayo tiene cobertura acotada. Las preguntas fuera de alcance y las paráfrasis sin variante registrada reciben una abstención.
+- **LIM-03.** La actualización de los textos autorizados requiere contrastarlos con sus archivos fuente.
+
+El despliegue con Compose usa generación simulada. Consulta la documentación del Gate 2 para la búsqueda vectorial y la supervisión del prompt. [Limitaciones y riesgos asociados](docs/limitaciones.md)
 
 ## Uso
 

@@ -48,6 +48,10 @@ RIESGOS = (
            "Contrastar manualmente texto y archivo fuente antes de versionar",
            "tests/parciales/test_recuperar.py::test_contrato_recuperar_devuelve_fragmentos",
            "aceptado", (3, 4), "LIM-03. Quien mantiene el laboratorio contrasta las fuentes en cada actualización. La prueba comprueba referencia, sin evaluar actualidad."),
+    Riesgo("R-07", "Abstenerse ante una paráfrasis de una consulta conocida", (3, 2),
+           "Declarar el límite del catálogo en la documentación",
+           "tests/parciales/test_decisiones.py::test_limite_una_parafrasis_sin_variante_registrada_se_abstiene",
+           "aceptado", (3, 2), "LIM-05. Revisar ejemplos equivalentes antes de evaluar recuperación semántica."),
 )
 
 

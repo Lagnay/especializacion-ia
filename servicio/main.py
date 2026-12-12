@@ -7,7 +7,7 @@ from servicio.esquemas import Consulta, RespuestaConsulta, Salud
 
 app = FastAPI(
     title="Laboratorio de consultas RAG",
-    description="Ensayo HTTP con respuestas simuladas para el Bloque 35.",
+    description="Consultas del laboratorio con un catálogo de evidencias y generación simulada.",
     version="0.1.0",
 )
 registrar(app)

@@ -95,6 +95,21 @@ históricos conservan la información obtenida en cada actividad.
 - [Arranque con Docker Compose](../README.md#cómo-arrancar).
 - [Verificación del despliegue en una copia aislada](verificacion_cruzada.md).
 
+### Unidades 3.4 y 3.5
+
+- [Pruebas parciales por componente](pruebas_parciales.md).
+- [Bitácora de ajustes](bitacora_ajustes.md).
+- [Registro de ejecución completa](registro_ejecucion.md).
+- [Matriz de pruebas HTTP](matriz_pruebas.md).
+- [Fundamentación y matriz de riesgos](registro_alucinaciones.md) · [Riesgos](matriz_riesgos.md#matriz-de-riesgos-del-módulo-3).
+
+### Unidad 3.6
+
+- [README técnico](../README.md).
+- [Referencia de la API](api.md).
+- [Decisiones de arquitectura](decisiones.md) y [limitaciones](limitaciones.md).
+- [Prueba de transferencia en una copia aislada](prueba_transferencia.md).
+
 ## Laboratorio de prácticas
 
 Los ejercicios y las versiones didácticas están separados del código

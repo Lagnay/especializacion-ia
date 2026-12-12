@@ -11,6 +11,7 @@ def verificar():
     referencias = sorted({r.prueba for r in RIESGOS})
     pruebas = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", *referencias], check=False)
     evidencia = SONDAS.read_text(encoding="utf-8")
+    _, marca, registro = RUTA.read_text(encoding="utf-8").partition(MARCA)
     limites = set(re.findall(r"\bLIM-\d+\b", " ".join(r.seguimiento for r in RIESGOS)))
     for_sondas = all(pasa and f"| {id_} | {nombre} | PASA |" in evidencia
                     for id_, nombre, pasa in comprobar())
@@ -25,8 +26,7 @@ def verificar():
         ("Limitaciones asociadas a la matriz", {"LIM-01", "LIM-02", "LIM-03", "LIM-04"} <= limites),
         ("Riesgos altos con seguimiento", all(
             "cada actualización" in r.seguimiento for r in RIESGOS if puntos(r.residual) >= 9)),
-        ("Registro y huella vigentes", RUTA.read_text(encoding="utf-8").partition(MARCA)[1]
-         + RUTA.read_text(encoding="utf-8").partition(MARCA)[2] == matriz()),
+        ("Registro y huella vigentes", marca + registro == matriz()),
     ]
 
 

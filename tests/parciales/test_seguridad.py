@@ -1,5 +1,3 @@
-import pytest
-
 from casos import PREGUNTAS
 from dobles import ModeloFijo
 from servicio.cadena import EVIDENCIA, Fragmento, ejecutar
@@ -17,6 +15,6 @@ def test_rechaza_fuente_no_autorizada_aunque_el_texto_sea_conocido():
     assert ejecutar(PREGUNTAS["R01"], recuperador=lambda _: (Fragmento("otro.md", evidencia.texto),))[2] == []
 
 
-@pytest.mark.parametrize("id_,descripcion,pasa", comprobar())
-def test_sondas_de_fundamentacion(id_, descripcion, pasa):
-    assert pasa, f"{id_}: {descripcion}"
+def test_sondas_de_fundamentacion():
+    fallos = [f"{id_}: {descripcion}" for id_, descripcion, pasa in comprobar() if not pasa]
+    assert not fallos, fallos
